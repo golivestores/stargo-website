@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARGO — Electrify the Ride</title>
+<meta name="description" content="Pioneering smart mobility through industrial precision and AI-driven performance. Join STARGO's global network of premium electric mobility partners.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   STARGO — Cinematic Noir-Tech Design System
+   ═══════════════════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080a0f;--surface:#0d1017;--surface-2:#141822;
+  --text:#e8eaed;--text-dim:#7a8299;--text-muted:#3d4560;
+  --accent:#00d4ff;--accent-2:#0071e3;--accent-glow:rgba(0,212,255,.15);
+  --hot:#ff3d71;--gold:#ffd866;
+  --font-display:'Outfit',sans-serif;
+  --font-mono:'Space Mono',monospace;
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg)}
+body{font-family:var(--font-display);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;cursor:none;overflow-x:clip}
+/* All content above ambient bg */
+.hero,.marquee,.products,.video-reel,.tech,.oem,.partners,.supply,.eco,.testimonials,.cta,.footer,hr.hr-glow{position:relative;z-index:1}
+
+/* ── Ambient Background Layers ── */
+.bg-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+/* Layer 1: Floating gradient orbs */
+.bg-orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:1;will-change:transform}
+.bg-orb-1{width:800px;height:800px;background:radial-gradient(circle,rgba(0,212,255,.15),transparent 70%);top:-10%;left:-5%;animation:orb-drift-1 25s ease-in-out infinite alternate}
+.bg-orb-2{width:700px;height:700px;background:radial-gradient(circle,rgba(0,113,227,.12),transparent 70%);bottom:10%;right:-8%;animation:orb-drift-2 30s ease-in-out infinite alternate}
+.bg-orb-3{width:500px;height:500px;background:radial-gradient(circle,rgba(0,212,255,.1),transparent 70%);top:40%;left:50%;animation:orb-drift-3 20s ease-in-out infinite alternate}
+@keyframes orb-drift-1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(15vw,20vh) scale(1.2)}100%{transform:translate(5vw,40vh) scale(.9)}}
+@keyframes orb-drift-2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-20vw,-15vh) scale(1.3)}100%{transform:translate(-10vw,10vh) scale(.8)}}
+@keyframes orb-drift-3{0%{transform:translate(-50%,0) scale(1)}50%{transform:translate(-30%,-20vh) scale(1.4)}100%{transform:translate(-70%,15vh) scale(.7)}}
+/* Layer 2: Noise grain texture */
+.bg-noise{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:200px}
+/* Layer 3: Dot grid */
+.bg-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:none}
+
+/* ── Custom Cursor ── */
+.cursor{position:fixed;top:0;left:0;width:20px;height:20px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:width .3s var(--ease-out-expo),height .3s var(--ease-out-expo),border-color .3s,background .2s;mix-blend-mode:difference;transform:translate(-50%,-50%)}
+.cursor.hover{width:60px;height:60px;background:rgba(0,212,255,.08);border-color:var(--accent)}
+.cursor-dot{position:fixed;top:0;left:0;width:6px;height:6px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
+
+/* ── Scroll Progress ── */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:9998;transform-origin:left;will-change:transform}
+
+/* ── Navigation ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s var(--ease-out-expo)}
+.nav.scrolled{background:rgba(8,10,15,.85);backdrop-filter:blur(20px) saturate(1.5);padding:1rem 3rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.nav-logo{font-weight:900;font-size:1.5rem;letter-spacing:.15em;display:flex;align-items:center;gap:.5rem}
+.nav-logo .bolt{color:var(--accent);font-size:1.2rem}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .4s var(--ease-out-expo)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.6rem 1.8rem;border:1px solid var(--accent);color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;transition:all .4s var(--ease-out-expo)}
+.nav-cta:hover{background:var(--accent);color:var(--bg);box-shadow:0 0 40px rgba(0,212,255,.3)}
+
+/* ── Mega Menu ── */
+.nav-item{position:static}
+.nav-item>a{position:relative}
+.nav-item>a .chevron{font-size:.7rem;vertical-align:middle;margin-left:.15rem;transition:transform .3s;display:inline-block}
+.nav-item:hover>a .chevron{transform:rotate(180deg)}
+.mega-menu{position:absolute;top:100%;left:0;right:0;opacity:0;visibility:hidden;pointer-events:none;transition:all .4s var(--ease-out-expo);transform:translateY(8px);z-index:200}
+.nav-item:hover .mega-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.mega-menu::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px}
+.mega-inner{max-width:1400px;margin:1rem auto 0;background:rgba(10,13,20,.98);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:2.5rem 3rem;display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mega-card{padding:1.25rem;text-align:center;transition:all .4s var(--ease-out-expo);border:1px solid rgba(255,255,255,.04);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.5rem;background:rgba(255,255,255,.02)}
+.mega-card:hover{border-color:var(--accent);background:rgba(0,212,255,.04);transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,212,255,.1)}
+.mega-card img{width:100%;height:200px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4));transition:transform .5s var(--ease-out-expo);margin-bottom:.5rem}
+.mega-card:hover img{transform:scale(1.08)}
+.mega-card .mega-series{font-size:.55rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);order:-1}
+.mega-card .mega-name{font-size:.95rem;font-weight:800;letter-spacing:.02em}
+.mega-card .mega-stat{font-size:.65rem;color:var(--text-muted);font-family:var(--font-mono)}
+.mega-bottom{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.06);margin-top:.5rem}
+.mega-bottom span{font-size:.7rem;color:var(--text-muted);letter-spacing:.1em}
+.mega-bottom a{font-size:.7rem;color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:opacity .3s}
+.mega-bottom a:hover{opacity:.7}
+
+/* ── Section Reveal ── */
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease-out-expo),transform 1s var(--ease-out-expo)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.15s}
+.reveal-delay-2{transition-delay:.3s}
+.reveal-delay-3{transition-delay:.45s}
+.reveal-delay-4{transition-delay:.6s}
+.reveal-delay-5{transition-delay:.75s}
+
+/* ── Horizontal Rule ── */
+.hr-glow{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.2;margin:0 auto;width:80%}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg video{width:100%;height:100%;object-fit:cover;opacity:.35;filter:brightness(.7)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,.4) 0%,rgba(8,10,15,.8) 60%,var(--bg) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 8vw;max-width:1400px;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.2rem;border:1px solid rgba(0,212,255,.3);border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;backdrop-filter:blur(10px);background:rgba(0,212,255,.05)}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-size:clamp(3rem,8vw,7.5rem);font-weight:900;line-height:.95;letter-spacing:-.04em;margin-bottom:1.5rem}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:text-rise 1.2s var(--ease-out-expo) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.15s}
+.hero h1 .accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@keyframes text-rise{to{transform:translateY(0)}}
+.hero-desc{font-size:1.15rem;color:var(--text-dim);max-width:540px;line-height:1.7;margin-bottom:2.5rem;opacity:0;animation:fade-up .8s var(--ease-out-expo) .6s forwards}
+@keyframes fade-up{to{opacity:1;transform:translateY(0)}}
+.hero-desc{transform:translateY(20px)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fade-up .8s var(--ease-out-expo) .8s forwards;transform:translateY(20px)}
+.btn-primary{padding:.9rem 2.5rem;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border:none;position:relative;overflow:hidden;transition:transform .3s var(--ease-out-expo),box-shadow .3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,212,255,.3)}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s}
+.btn-primary:hover::before{transform:translateX(100%)}
+.btn-outline{padding:.9rem 2.5rem;background:transparent;border:1px solid var(--text-muted);color:var(--text);font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s var(--ease-out-expo)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 30px rgba(0,212,255,.05)}
+.hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text-muted);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;animation:float-y 2s ease-in-out infinite}
+@keyframes float-y{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.hero-scroll .line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent)}
+/* Hero Dashboard Gauges */
+.hero-gauges{position:absolute;right:6vw;bottom:12vh;z-index:2;display:flex;gap:1.5rem;opacity:0;animation:fade-up 1s var(--ease-out-expo) 1.2s forwards;transform:translateY(20px)}
+.gauge{width:130px;height:130px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-125deg)}
+.gauge-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:3;stroke-linecap:round;stroke-dasharray:235 92}
+.gauge-fill{fill:none;stroke:url(#gaugeGrad);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:0 327;transition:stroke-dasharray 2s var(--ease-out-expo)}
+.gauge-val{font-family:var(--font-mono);font-size:1.6rem;font-weight:900;color:var(--text);line-height:1;position:relative;z-index:1}
+.gauge-val .unit{font-size:.55rem;color:var(--accent);font-weight:700;vertical-align:super;margin-left:.1rem}
+.gauge-label{font-size:.55rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-top:.2rem;position:relative;z-index:1}
+.gauge::after{content:'';position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(255,255,255,.03);pointer-events:none}
+.gauge:hover .gauge-val{color:var(--accent);transition:color .3s}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRODUCTS — Sticky Scroll
+   ═══════════════════════════════════════════════════════════════ */
+.products{position:relative}
+.products-header{text-align:center;padding:8rem 2rem 4rem}
+.section-header{text-align:center;margin-bottom:5rem;padding:0 2rem}
+.section-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;font-size:.65rem;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,212,255,.2);border-radius:100px;margin-bottom:1.5rem}
+.section-title{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.section-title .accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-sub{color:var(--text-dim);font-size:1.05rem;max-width:600px;margin:1rem auto 0;line-height:1.7}
+
+.products-scroll{display:flex;max-width:1400px;margin:0 auto;padding:0 4rem;position:relative}
+/* Left: sticky image */
+.products-sticky{flex:0 0 55%;position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.products-img-wrap{position:relative;width:100%;height:75vh;border-radius:16px;overflow:hidden;background:rgba(13,16,23,.85);border:1px solid rgba(255,255,255,.04)}
+.products-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-out-expo),transform 1.2s var(--ease-out-expo);transform:scale(1.05)}
+.products-img-wrap img.active{opacity:1;transform:scale(1)}
+.products-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,10,15,.5) 100%);pointer-events:none}
+/* Floating index badge on image */
+.products-index{position:absolute;bottom:2rem;left:2rem;z-index:2;font-family:var(--font-mono);font-size:5rem;font-weight:900;line-height:1;color:rgba(255,255,255,.08);transition:all .5s var(--ease-out-expo)}
+.products-series-badge{position:absolute;top:2rem;left:2rem;z-index:2;padding:.4rem 1rem;font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,212,255,.3);border-radius:100px;background:rgba(0,0,0,.4);backdrop-filter:blur(10px);transition:all .5s var(--ease-out-expo)}
+
+/* Right: scrolling cards */
+.products-cards{flex:0 0 45%;padding:50vh 0}
+.product-card{min-height:80vh;display:flex;align-items:center;padding:4rem 0 4rem 3rem}
+.product-card-inner{opacity:.2;transform:translateY(30px);transition:all .7s var(--ease-out-expo)}
+.product-card.active .product-card-inner{opacity:1;transform:translateY(0)}
+.product-series{font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.product-name{font-size:clamp(2.5rem,4vw,3.5rem);font-weight:900;letter-spacing:-.03em;margin-bottom:1rem}
+.product-desc{color:var(--text-dim);font-size:1rem;line-height:1.8;margin-bottom:2rem}
+.product-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem}
+.product-spec-item{padding:1rem;background:rgba(13,16,23,.85);border:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden;transition:border-color .3s}
+.product-spec-item:hover{border-color:rgba(0,212,255,.2)}
+.product-spec-item::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:var(--accent);opacity:0;transition:opacity .3s}
+.product-spec-item:hover::before{opacity:1}
+.product-spec-label{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.3rem}
+.product-spec-value{font-size:1.1rem;font-weight:800;font-family:var(--font-mono)}
+.product-features{display:flex;flex-direction:column;gap:.75rem}
+.product-feature{display:flex;align-items:flex-start;gap:.75rem;padding:.6rem .75rem;background:rgba(255,255,255,.02);border-left:2px solid transparent;transition:all .3s}
+.product-feature:hover{background:rgba(0,212,255,.03);border-left-color:var(--accent)}
+.product-feature .material-symbols-outlined{color:var(--accent);font-size:1.2rem;margin-top:.1rem}
+.product-feature-text h4{font-size:.85rem;font-weight:700;margin-bottom:.15rem}
+.product-feature-text p{font-size:.75rem;color:var(--text-dim);line-height:1.5}
+/* Progress dots */
+.products-dots{position:fixed;right:2rem;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:.6rem;opacity:0;transition:opacity .4s}
+.products-dots.visible{opacity:1}
+.products-dot{width:8px;height:8px;border-radius:50%;background:var(--text-muted);border:none;cursor:pointer;transition:all .3s var(--ease-out-expo);padding:0}
+.products-dot.active{background:var(--accent);transform:scale(1.4);box-shadow:0 0 12px rgba(0,212,255,.4)}
+
+/* ═══════════════════════════════════════════════════════════════
+   VIDEO REEL
+   ═══════════════════════════════════════════════════════════════ */
+.video-reel{padding:8rem 0;position:relative;overflow:hidden}
+.video-reel::before{content:'MOTION';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:20vw;font-weight:900;color:rgba(255,255,255,.015);letter-spacing:.1em;pointer-events:none;white-space:nowrap}
+.video-container{position:relative;max-width:1400px;margin:3rem auto 0;padding:0 4rem}
+.video-player{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(255,255,255,.05)}
+.video-player video{width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.video-player::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 70%,rgba(8,10,15,.6) 100%);pointer-events:none}
+.video-nav{display:flex;justify-content:center;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.video-nav-item{padding:.6rem 1.5rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;color:var(--text-muted);background:transparent;border:1px solid transparent;cursor:pointer;transition:all .4s var(--ease-out-expo)}
+.video-nav-item.active{color:var(--accent);border-color:var(--accent)}
+.video-nav-item:hover:not(.active){color:var(--text)}
+.video-counter{position:absolute;top:2rem;right:2rem;z-index:2;font-family:var(--font-mono);font-size:.8rem;color:rgba(255,255,255,.4)}
+
+/* ═══════════════════════════════════════════════════════════════
+   TECH
+   ═══════════════════════════════════════════════════════════════ */
+.tech{padding:8rem 0;position:relative;overflow:hidden}
+.tech-grid{max-width:1400px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.03)}
+/* Flip container */
+.tech-flip{perspective:800px;min-height:360px;cursor:pointer}
+.tech-flip-inner{position:relative;width:100%;height:100%;min-height:360px;transition:transform .7s var(--ease-out-expo);transform-style:preserve-3d}
+.tech-flip:hover .tech-flip-inner{transform:rotateY(180deg)}
+.tech-front,.tech-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:2.5rem;display:flex;flex-direction:column;justify-content:center}
+.tech-front{background:var(--bg);z-index:1}
+.tech-back{background:rgba(13,16,23,.85);transform:rotateY(180deg);border:1px solid rgba(0,212,255,.1)}
+/* Front styles */
+.tech-icon{font-size:2rem;color:var(--accent);margin-bottom:1.5rem;display:block}
+.tech-stat{font-family:var(--font-mono);font-size:2.5rem;font-weight:900;margin-bottom:.25rem;background:linear-gradient(135deg,var(--text),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tech-stat-label{font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem}
+.tech-title{font-size:1.1rem;font-weight:800;margin-bottom:.75rem}
+.tech-desc{font-size:.85rem;color:var(--text-dim);line-height:1.7}
+/* Back styles */
+.tech-back-tag{font-size:.55rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;display:flex;align-items:center;gap:.4rem}
+.tech-back-tag .material-symbols-outlined{font-size:.85rem}
+.tech-back-title{font-size:1rem;font-weight:800;margin-bottom:1.5rem}
+.tech-compare{display:flex;flex-direction:column;gap:1.25rem}
+.tech-bar-group{display:flex;flex-direction:column;gap:.4rem}
+.tech-bar-label{display:flex;justify-content:space-between;font-size:.7rem;font-weight:600}
+.tech-bar-label .val{font-family:var(--font-mono);font-weight:900;color:var(--text)}
+.tech-bar{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;position:relative}
+.tech-bar-fill{height:100%;border-radius:3px;transition:width 1s var(--ease-out-expo) .3s}
+.tech-bar-fill.ours{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.tech-bar-fill.theirs{background:var(--text-muted)}
+.tech-back-stat{display:flex;align-items:baseline;gap:.5rem;margin-top:.5rem}
+.tech-back-stat .big{font-family:var(--font-mono);font-size:2rem;font-weight:900;color:var(--accent)}
+.tech-back-stat .vs{font-size:.7rem;color:var(--text-muted)}
+.tech-back-note{font-size:.65rem;color:var(--text-muted);margin-top:1rem;line-height:1.5;font-style:italic}
+
+/* ═══════════════════════════════════════════════════════════════
+   OEM
+   ═══════════════════════════════════════════════════════════════ */
+.oem{padding:8rem 0;background:rgba(13,16,23,.85)}
+.oem-grid{max-width:1400px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.oem-visual{position:relative;height:500px;overflow:hidden;border:1px solid rgba(255,255,255,.05)}
+.oem-visual video{width:100%;height:100%;object-fit:cover;opacity:.6}
+.oem-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.1),transparent)}
+.oem-features{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.oem-feat{display:flex;align-items:center;gap:.75rem;padding:.75rem;transition:background .3s}
+.oem-feat:hover{background:rgba(0,212,255,.03)}
+.oem-feat .material-symbols-outlined{color:var(--accent);font-size:1.3rem}
+.oem-feat span{font-weight:700;font-size:.85rem}
+
+/* ═══════════════════════════════════════════════════════════════
+   PARTNERS
+   ═══════════════════════════════════════════════════════════════ */
+.partners{padding:8rem 0}
+.partner-grid{max-width:1400px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.partner-card{padding:2.5rem;background:rgba(13,16,23,.85);border:1px solid rgba(255,255,255,.04);position:relative;overflow:hidden;transition:all .5s var(--ease-out-expo);cursor:pointer}
+.partner-card::before{content:'';position:absolute;left:var(--glow-x,50%);top:var(--glow-y,50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.15),rgba(0,113,227,.06) 40%,transparent 70%);pointer-events:none;opacity:0;transition:opacity .4s;transform:translate(-50%,-50%);z-index:0}
+.partner-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .5s}
+.partner-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.15)}
+.partner-card:hover::before{opacity:1}
+.partner-card:hover::after{opacity:1}
+.partner-card>*{position:relative;z-index:1}
+.partner-card .material-symbols-outlined{font-size:2rem;color:var(--accent);margin-bottom:1.25rem;display:block}
+.partner-card h3{font-size:1.1rem;font-weight:800;margin-bottom:.75rem}
+.partner-card p{font-size:.85rem;color:var(--text-dim);line-height:1.7}
+
+/* ═══════════════════════════════════════════════════════════════
+   SUPPLY CHAIN
+   ═══════════════════════════════════════════════════════════════ */
+.supply{padding:6rem 0;background:rgba(13,16,23,.85)}
+.supply-inner{max-width:1400px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.supply-flow{display:flex;flex-direction:column;gap:0}
+.supply-step{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,.05);transition:all .3s}
+.supply-step:hover{padding-left:1rem;border-bottom-color:var(--accent)}
+.supply-step .num{font-family:var(--font-mono);font-size:2rem;font-weight:900;color:var(--text-muted);min-width:3rem;transition:color .3s}
+.supply-step:hover .num{color:var(--accent)}
+.supply-step .step-text h4{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.supply-step .step-text p{font-size:.75rem;color:var(--text-dim)}
+
+/* ═══════════════════════════════════════════════════════════════
+   ECO COUNTER
+   ═══════════════════════════════════════════════════════════════ */
+.eco{padding:8rem 0;position:relative;text-align:center;overflow:hidden}
+.eco::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,212,255,.04),transparent 60%);pointer-events:none}
+.eco-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:300;color:var(--text-dim);margin-bottom:4rem;letter-spacing:.05em}
+.eco-title strong{color:var(--text);font-weight:800}
+.eco-stats{display:flex;justify-content:center;gap:6rem;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+.eco-stat{text-align:center}
+.eco-stat .num{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;font-family:var(--font-mono);background:linear-gradient(180deg,var(--text),var(--text-dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.eco-stat .unit{font-size:1rem;color:var(--accent);font-weight:700;display:block;margin-top:.5rem}
+.eco-stat .label{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted);margin-top:.5rem}
+
+/* ═══════════════════════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════════════════════ */
+.testimonials{padding:8rem 0;background:rgba(13,16,23,.85)}
+.testimonial-grid{max-width:1400px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testimonial-card{padding:2.5rem;border:1px solid rgba(255,255,255,.04);position:relative;background:var(--bg);transition:all .5s var(--ease-out-expo)}
+.testimonial-card:hover{border-color:rgba(0,212,255,.15);transform:translateY(-4px)}
+.testimonial-card .quote-mark{font-size:5rem;font-family:Georgia,serif;color:rgba(0,212,255,.1);line-height:1;position:absolute;top:1rem;right:1.5rem}
+.testimonial-card .text{font-size:.9rem;color:var(--text-dim);line-height:1.8;margin-bottom:2rem;font-style:italic}
+.testimonial-card .author{display:flex;align-items:center;gap:1rem}
+.testimonial-card .avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,212,255,.2)}
+.testimonial-card .author-info .name{font-weight:800;font-size:.85rem}
+.testimonial-card .author-info .role{font-size:.7rem;color:var(--accent);font-weight:600;letter-spacing:.05em}
+
+/* ═══════════════════════════════════════════════════════════════
+   CTA
+   ═══════════════════════════════════════════════════════════════ */
+.cta{padding:10rem 0;position:relative;text-align:center;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(0,113,227,.15),transparent 60%);pointer-events:none}
+.cta h2{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:1.5rem}
+.cta p{font-size:1.1rem;color:var(--text-dim);max-width:550px;margin:0 auto 3rem;line-height:1.7}
+.cta-buttons{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════ */
+.footer{padding:4rem;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.footer-left{font-size:.7rem;color:var(--text-muted);letter-spacing:.1em}
+.footer-right{display:flex;gap:2rem}
+.footer-right a{font-size:.7rem;color:var(--text-dim);font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .3s}
+.footer-right a:hover{color:var(--accent)}
+
+/* ═══════════════════════════════════════════════════════════════
+   MARQUEE
+   ═══════════════════════════════════════════════════════════════ */
+.marquee{overflow:hidden;padding:3rem 0;border-top:1px solid rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.03)}
+.marquee-track{display:flex;gap:4rem;animation:marquee 30s linear infinite;width:max-content}
+.marquee-track span{font-size:5rem;font-weight:900;color:rgba(255,255,255,.03);white-space:nowrap;letter-spacing:-.02em}
+.marquee-track span .sep{color:var(--accent);opacity:.3;margin:0 2rem;font-size:3rem;vertical-align:middle}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .oem-grid,.supply-inner{grid-template-columns:1fr;gap:3rem}
+  .tech-grid,.partner-grid,.testimonial-grid{grid-template-columns:1fr 1fr}
+  .hero-gauges{display:none}
+  .products-scroll{flex-direction:column;padding:0 2rem}
+  .products-sticky{position:relative;flex:none;height:auto;top:auto;padding:0;margin-bottom:2rem}
+  .products-img-wrap{height:50vw;min-height:300px}
+  .products-cards{padding:0 0 4rem}
+  .product-card{min-height:auto;padding:2rem 0}
+  .product-card-inner{opacity:1;transform:none}
+  .products-dots{display:none}
+  .eco-stats{gap:3rem}
+}
+@media(max-width:768px){
+  .nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero h1{font-size:clamp(2.2rem,10vw,3.5rem)}
+  .hero-content{padding:0 1.5rem}
+  .section-header{margin-bottom:3rem}
+  .tech-grid,.partner-grid,.testimonial-grid{grid-template-columns:1fr;padding:0 1.5rem}
+  .products-scroll{padding:0 1.5rem}
+  .product-specs{grid-template-columns:1fr}
+  .video-container{padding:0 1.5rem}
+  .oem-grid,.supply-inner{padding:0 1.5rem}
+  .oem-features{grid-template-columns:1fr}
+  .eco-stats{flex-direction:column;gap:2.5rem}
+  .footer{flex-direction:column;gap:2rem;text-align:center;padding:3rem 1.5rem}
+  .footer-right{flex-wrap:wrap;justify-content:center}
+  .cursor,.cursor-dot{display:none}
+  body{cursor:auto}
+  .marquee-track span{font-size:3rem}
+  .product-tabs{gap:.3rem}
+  .product-tab{padding:.5rem 1rem;font-size:.6rem}
+  .cta{padding:6rem 1.5rem}
+}
+@media(max-width:375px){
+  .hero h1{font-size:2rem}
+  .product-name{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient Background -->
+<div class="bg-ambient">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">
+    <span class="material-symbols-outlined bolt">bolt</span>
+    STARGO
+  </div>
+  <div class="nav-links">
+    <div class="nav-item">
+      <a href="#products">Products <span class="material-symbols-outlined chevron" style="font-size:.7rem">expand_more</span></a>
+      <div class="mega-menu">
+        <div class="mega-inner" id="megaMenu">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+    <a href="#tech">Technology</a>
+    <a href="#videos">In Action</a>
+    <a href="#partners">Partners</a>
+    <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Join Network</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <video src="./videos/Blockbuster_cinematic_feel_202603281245.mp4" autoplay muted loop playsinline></video>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="dot"></span> Global Partner Network — Open</div>
+    <h1>
+      <span class="line"><span>STAR YOUR GO!</span></span>
+      <span class="line"><span class="accent">Electrify the Ride.</span></span>
+    </h1>
+    <p class="hero-desc">Join STARGO's global network of premium electric mobility partners. High-performance engineering meets intelligent urban solutions.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Submit Dealer Application</button>
+      <button class="btn-outline" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Specifications</button>
+    </div>
+  </div>
+  <!-- SVG gradient defs (shared) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="var(--accent)"/>
+        <stop offset="100%" stop-color="var(--accent-2)"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="hero-gauges" id="heroGauges">
+    <div class="gauge" id="gauge0">
+      <svg viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="52"/>
+        <circle class="gauge-fill" cx="60" cy="60" r="52" id="gaugeFill0"/>
+      </svg>
+      <span class="gauge-val" id="gaugeVal0">120<span class="unit">km</span></span>
+      <span class="gauge-label">Range</span>
+    </div>
+    <div class="gauge" id="gauge1">
+      <svg viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="52"/>
+        <circle class="gauge-fill" cx="60" cy="60" r="52" id="gaugeFill1"/>
+      </svg>
+      <span class="gauge-val" id="gaugeVal1">90<span class="unit">km/h</span></span>
+      <span class="gauge-label">Top Speed</span>
+    </div>
+    <div class="gauge" id="gauge2">
+      <svg viewBox="0 0 120 120">
+        <circle class="gauge-track" cx="60" cy="60" r="52"/>
+        <circle class="gauge-fill" cx="60" cy="60" r="52" id="gaugeFill2"/>
+      </svg>
+      <span class="gauge-val" id="gaugeVal2">4.5<span class="unit">hrs</span></span>
+      <span class="gauge-label">Fast Charge</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>NOVA X <i class="sep">⚡</i> ORBIT S <i class="sep">⚡</i> PULSE R <i class="sep">⚡</i> LUNA E <i class="sep">⚡</i> COMET L <i class="sep">⚡</i> NOVA X <i class="sep">⚡</i> ORBIT S <i class="sep">⚡</i> PULSE R <i class="sep">⚡</i> LUNA E <i class="sep">⚡</i> COMET L</span>
+    <span>NOVA X <i class="sep">⚡</i> ORBIT S <i class="sep">⚡</i> PULSE R <i class="sep">⚡</i> LUNA E <i class="sep">⚡</i> COMET L <i class="sep">⚡</i> NOVA X <i class="sep">⚡</i> ORBIT S <i class="sep">⚡</i> PULSE R <i class="sep">⚡</i> LUNA E <i class="sep">⚡</i> COMET L</span>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">two_wheeler</span> Product Lineup</div>
+    <h2 class="section-title">Engineered for <span class="accent">Every Journey</span></h2>
+    <p class="section-sub">Discover our range of high-performance electric vehicles engineered for every urban journey.</p>
+  </div>
+  <div class="products-scroll">
+    <div class="products-sticky">
+      <div class="products-img-wrap" id="productsImgWrap">
+        <!-- All product images stacked, only .active visible -->
+        <span class="products-series-badge" id="productsBadge"></span>
+        <span class="products-index" id="productsIndex">01</span>
+      </div>
+    </div>
+    <div class="products-cards" id="productsCards">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+<!-- Progress dots -->
+<div class="products-dots" id="productsDots"></div>
+
+<!-- ═══ VIDEO REEL ═══ -->
+<section class="video-reel" id="videos">
+  <div class="section-header reveal">
+    <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">videocam</span> Seen & Heard</div>
+    <h2 class="section-title">STARGO <span class="accent">in Action</span></h2>
+  </div>
+  <div class="video-container reveal">
+    <div class="video-player" id="videoPlayer">
+      <span class="video-counter" id="videoCounter">01 / 06</span>
+      <video id="mainVideo" src="" autoplay muted loop playsinline></video>
+    </div>
+    <div class="video-nav" id="videoNav"></div>
+  </div>
+</section>
+
+<!-- ═══ TECH ═══ -->
+<section class="tech" id="tech">
+  <div class="section-header reveal">
+    <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">biotech</span> Core Technology Matrix</div>
+    <h2 class="section-title">Six Pillars of <span class="accent">Innovation</span></h2>
+    <p class="section-sub">From kinetic recovery to AI neural loops — explore the future of mobility.</p>
+  </div>
+  <div class="tech-grid" id="techGrid"></div>
+</section>
+
+<hr class="hr-glow">
+
+<!-- ═══ OEM ═══ -->
+<section class="oem" id="oem">
+  <div class="oem-grid">
+    <div class="reveal">
+      <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">precision_manufacturing</span> Bespoke Engineering</div>
+      <h2 class="section-title" style="text-align:left;margin-bottom:1rem">Build Your Brand<br>with <span class="accent">STARGO</span></h2>
+      <p class="section-sub" style="margin:0 0 2rem;text-align:left">Leverage our proven electric platforms, advanced powertrain technology, and smart connectivity solutions to scale your own mobility brand faster and smarter.</p>
+      <div class="oem-features">
+        <div class="oem-feat"><span class="material-symbols-outlined">developer_board</span><span>Architecture Sharing</span></div>
+        <div class="oem-feat"><span class="material-symbols-outlined">app_promo</span><span>White-Label App</span></div>
+        <div class="oem-feat"><span class="material-symbols-outlined">factory</span><span>Adaptive Assembly</span></div>
+        <div class="oem-feat"><span class="material-symbols-outlined">verified_user</span><span>Global Homologation</span></div>
+      </div>
+    </div>
+    <div class="oem-visual reveal">
+      <video src="./videos/Exhibition_hall_display_202603281231.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNERS ═══ -->
+<section class="partners" id="partners">
+  <div class="section-header reveal">
+    <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">handshake</span> Partner Ecosystem</div>
+    <h2 class="section-title">Unrivaled <span class="accent">Partner Benefits</span></h2>
+  </div>
+  <div class="partner-grid" id="partnerGrid"></div>
+</section>
+
+<!-- ═══ SUPPLY CHAIN ═══ -->
+<section class="supply">
+  <div class="supply-inner">
+    <div class="reveal">
+      <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">local_shipping</span> Seamless Integration</div>
+      <h2 class="section-title" style="text-align:left;margin-bottom:1rem">End-to-End <span class="accent">Global Connectivity</span></h2>
+      <p class="section-sub" style="margin:0 0 2rem;text-align:left">From our high-precision smart factories to international shipping lanes and local flagship showrooms, STARGO ensures a frictionless supply chain for every partner.</p>
+    </div>
+    <div class="supply-flow reveal">
+      <div class="supply-step"><span class="num">01</span><div class="step-text"><h4>Smart Factory</h4><p>High-precision automated production</p></div></div>
+      <div class="supply-step"><span class="num">02</span><div class="step-text"><h4>Quality Control</h4><p>5-star safety certification</p></div></div>
+      <div class="supply-step"><span class="num">03</span><div class="step-text"><h4>Bonded Warehouse</h4><p>Global inventory hubs</p></div></div>
+      <div class="supply-step"><span class="num">04</span><div class="step-text"><h4>International Shipping</h4><p>Streamlined logistics lanes</p></div></div>
+      <div class="supply-step"><span class="num">05</span><div class="step-text"><h4>Local Showroom</h4><p>Flagship partner experience</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ECO ═══ -->
+<section class="eco" id="eco">
+  <div class="reveal">
+    <h3 class="eco-title">A <strong>Greener World</strong>, One Ride at a Time</h3>
+  </div>
+  <div class="eco-stats">
+    <div class="eco-stat reveal">
+      <span class="num" data-target="378347912" data-suffix="">0</span>
+      <span class="unit">km</span>
+      <span class="label">Global Riding Mileage</span>
+    </div>
+    <div class="eco-stat reveal reveal-delay-1">
+      <span class="num" data-target="65567693" data-suffix="">0</span>
+      <span class="unit">kg CO₂</span>
+      <span class="label">Carbon Emission Reduced</span>
+    </div>
+    <div class="eco-stat reveal reveal-delay-2">
+      <span class="num" data-target="3278384" data-suffix="">0</span>
+      <span class="unit">Trees</span>
+      <span class="label">Equivalent Trees Planted</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag"><span class="material-symbols-outlined" style="font-size:.9rem">groups</span> Community</div>
+    <h2 class="section-title">Real Riders, <span class="accent">Real Returns</span></h2>
+  </div>
+  <div class="testimonial-grid" id="testimonialGrid"></div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta" id="cta">
+  <div class="reveal">
+    <h2>Start Your <span class="accent">Journey</span></h2>
+    <p>Start your journey today and become a part of the most advanced dealer network in the electric mobility sector.</p>
+    <div class="cta-buttons">
+      <button class="btn-primary">Submit Dealer Application</button>
+      <button class="btn-outline">Download Catalog</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-left">© 2026 STARGO Mobility. All rights reserved.</div>
+  <div class="footer-right">
+    <a href="#">WhatsApp</a>
+    <a href="#">Catalog</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   DATA
+   ═══════════════════════════════════════════════════════════════ */
+const PRODUCTS = [
+  {id:"nova-x",name:"Nova X",series:"Flagship Series",range:"120km",motor:"5kW Peak",weight:"95kg",topSpeed:"90km/h",battery:"72V 40Ah Lithium",chargingTime:"4.5 Hours",img:"https://i.ibb.co/PGh2xnRD/Gemini-Generated-Image-gd2b2vgd2b2vgd2b.png",desc:"The pinnacle of electric performance and urban luxury. Discover the Nova X, where cutting-edge aerodynamics meet unparalleled electric torque.",features:[{icon:"bolt",title:"HyperDrive Motor",desc:"Instantaneous torque delivery with 98% efficiency mapping."},{icon:"security",title:"Aero-Grade Chassis",desc:"Ultra-lightweight yet rigid frame for precision handling."},{icon:"battery_charging_full",title:"Smart Matrix Battery",desc:"AI-monitored cell balancing extends lifespan by 30%."}]},
+  {id:"orbit-s",name:"Orbit S",series:"Urban Series",range:"85km",motor:"3kW",weight:"82kg",topSpeed:"65km/h",battery:"60V 30Ah Lithium",chargingTime:"6 Hours",img:"https://i.ibb.co/TMqYfRW1/Gemini-Generated-Image-t1mlvtt1mlvtt1ml.png",desc:"The ultimate commuter designed for the modern city dweller. Nimble, lightweight, and incredibly smart.",features:[{icon:"smartphone",title:"Pilot App Integration",desc:"Over-the-air updates, keyless ride, and remote diagnostics."},{icon:"speed",title:"Nimble Geometry",desc:"Shorter wheelbase allows for sharper turns in congested areas."},{icon:"wb_sunny",title:"Adaptive Lighting",desc:"Intelligent LED matrix that adjusts to ambient light."}]},
+  {id:"pulse-r",name:"Pulse R",series:"Sport Series",range:"100km",motor:"7kW Peak",weight:"110kg",topSpeed:"110km/h",battery:"72V 50Ah Performance Pack",chargingTime:"3.5 Hours",img:"https://i.ibb.co/TDXKyRWH/Gemini-Generated-Image-xof2n3xof2n3xof2.png",desc:"Pure sport DNA with aggressive styling and unmatched torque. Built for those who crave adrenaline.",features:[{icon:"sports_motorsports",title:"Track Mode",desc:"Unleashes 100% of maximum torque with aggressive throttle mapping."},{icon:"timeline",title:"Performance Telemetry",desc:"Real-time cornering angles, G-force, and lap timers."},{icon:"tune",title:"Adjustable Suspension",desc:"Preload and rebound adjustable inverted front forks."}]},
+  {id:"luna-e",name:"Luna E",series:"Classic Series",range:"70km",motor:"2kW",weight:"75kg",topSpeed:"45km/h",battery:"48V 26Ah Removable",chargingTime:"5 Hours",img:"https://i.ibb.co/gbS2nRbb/Gemini-Generated-Image-w4a3uuw4a3uuw4a3.png",desc:"Timeless elegance meets modern electric efficiency. A nod to classic scooter silhouettes, reimagined for a zero-emission future.",features:[{icon:"home",title:"Removable Power Pack",desc:"Lightweight battery charged from any standard wall outlet."},{icon:"design_services",title:"Timeless Contour",desc:"Vegan leather seating and hand-stitched grips."},{icon:"redeem",title:"Spacious Storage",desc:"Generous under-seat storage fits a full-face helmet and more."}]},
+  {id:"comet-l",name:"Comet L",series:"Logistics Series",range:"180km",motor:"4kW",weight:"125kg",topSpeed:"60km/h",battery:"72V 60Ah Dual Pack",chargingTime:"8 Hours",img:"https://ninebot.com/content/dam/segway-ninebot/cn/zh_cn/general/escooter/Sellingpoint_Controling_PC.webp",desc:"Designed for the long haul and commercial logistics. The powerhouse of the fleet with dual-battery capacity.",features:[{icon:"inventory_2",title:"Heavy-Duty Cargo",desc:"Reinforced rear rack supports up to 150kg of cargo."},{icon:"battery_swap",title:"Dual Battery Bays",desc:"Hot-swappable dual battery system for virtually unlimited range."},{icon:"vpn_key",title:"Fleet Management",desc:"Enterprise API integration for tracking entire delivery fleets."}]}
+];
+
+const VIDEOS = [
+  {url:"./videos/Blockbuster_cinematic_feel_202603281245.mp4",title:"Blockbuster Reveal"},
+  {url:"./videos/Commercial_promotional_film_202603281236.mp4",title:"Commercial Film"},
+  {url:"./videos/Scooter_rider_on_202603281212.mp4",title:"Born for the City"},
+  {url:"./videos/Motorcycle_speeding_through_202603281157.mp4",title:"Star Trace in Motion"},
+  {url:"./videos/Exhibition_hall_display_202603281231.mp4",title:"Engineering the Future"},
+  {url:"./videos/logo-video.mp4",title:"Global Momentum"}
+];
+
+const TECH = [
+  {icon:"bolt",stat:"15m",label:"TO 80% CHARGE",title:"Range & Recovery",desc:"Every brake and coasting moment transformed into forward driving energy."},
+  {icon:"shield",stat:"5-STAR",label:"SAFETY RATING",title:"Safety Technology",desc:"TCS, ABS, and HDC fusion for total control in extreme road conditions."},
+  {icon:"airline_seat_recline_extra",stat:"NVH",label:"QUIET ENG",title:"Comfort Technology",desc:"Zero-G seats and hydraulic suspension for a pure enjoyment ride."},
+  {icon:"smartphone",stat:"OTA",label:"READY UPGRADE",title:"Smart Ride 2.0",desc:"Always connected with OTA updates and real-time health monitoring."},
+  {icon:"science",stat:"-30°C",label:"TOLERANCE",title:"Sodium-ion Battery",desc:"Next-gen energy era balancing performance with ecological sustainability."},
+  {icon:"account_tree",stat:"NEURAL",label:"AI CLOUD",title:"AI Core Architecture",desc:'Proprietary neural loop for intelligent "Perceive-Compute-Execute".'}
+];
+
+const PARTNERS_DATA = [
+  {icon:"payments",title:"Competitive Pricing",desc:"Direct-from-factory pricing models designed to maximize your local market profitability and competitive edge."},
+  {icon:"map",title:"Territory Protection",desc:"Exclusive regional rights to ensure your investment is protected from internal brand competition."},
+  {icon:"auto_awesome",title:"Marketing Toolkit",desc:"Access to high-fidelity creative assets, localized campaigns, and digital showroom assets."},
+  {icon:"school",title:"Training & Support",desc:"Comprehensive technical training for your service staff and sales strategy workshops for your team."},
+  {icon:"precision_manufacturing",title:"OEM/ODM Ready",desc:"Scale your own brand using STARGO's advanced chassis and powertrain technology foundations."},
+  {icon:"public",title:"Global Logistics",desc:"Reliable supply chain management with bonded warehouse options and streamlined shipping lanes."}
+];
+
+const TESTIMONIALS = [
+  {avatar:"https://i.pravatar.cc/150?img=11",name:"Marcus T.",role:"Urban Commuter",text:"The Nova X saves me 2 hours of traffic every day and basically eliminated my fuel costs. Extremely convenient for daily life!"},
+  {avatar:"https://i.pravatar.cc/150?img=44",name:"Sarah L.",role:"Delivery Partner",text:"With Comet L's dual batteries and heavy-duty rack, I complete 30% more deliveries per shift. It's literally making me more money."},
+  {avatar:"https://i.pravatar.cc/150?img=68",name:"Rafael M.",role:"Fleet Operator",text:"The smart app diagnostics mean less downtime for my rental fleet. Lower maintenance costs equal higher profit margins for my business."}
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM CURSOR
+   ═══════════════════════════════════════════════════════════════ */
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mx = 0, my = 0, cx = 0, cy = 0, dx = 0, dy = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+function animateCursor() {
+  cx += (mx - cx) * 0.12;
+  cy += (my - cy) * 0.12;
+  dx += (mx - dx) * 0.35;
+  dy += (my - dy) * 0.35;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  cursorDot.style.left = dx + 'px';
+  cursorDot.style.top = dy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a,button,.product-tab,.tech-card,.partner-card,.testimonial-card,.video-nav-item,.supply-step,.oem-feat,.mega-card,.gauge').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+// Re-attach after dynamic content
+function attachCursorHovers() {
+  document.querySelectorAll('.product-tab,.tech-card,.partner-card,.testimonial-card,.video-nav-item').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL PROGRESS + NAV
+   ═══════════════════════════════════════════════════════════════ */
+const nav = document.getElementById('nav');
+const scrollBar = document.getElementById('scrollProgress');
+
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  scrollBar.style.transform = `scaleX(${pct})`;
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });
+
+/* ═══════════════════════════════════════════════════════════════
+   INTERSECTION OBSERVER — REVEAL
+   ═══════════════════════════════════════════════════════════════ */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+}, { threshold: 0.15 });
+
+function observeReveals() {
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+observeReveals();
+
+/* ═══════════════════════════════════════════════════════════════
+   PRODUCTS
+   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   PRODUCTS — Sticky Scroll System
+   ═══════════════════════════════════════════════════════════════ */
+let currentProduct = 0;
+const imgWrap = document.getElementById('productsImgWrap');
+const cardsContainer = document.getElementById('productsCards');
+const dotsCont = document.getElementById('productsDots');
+const badge = document.getElementById('productsBadge');
+const indexEl = document.getElementById('productsIndex');
+
+// Render all product images (stacked absolute)
+PRODUCTS.forEach((p, i) => {
+  const img = document.createElement('img');
+  img.src = p.img;
+  img.alt = p.name;
+  if (i === 0) img.classList.add('active');
+  imgWrap.appendChild(img);
+});
+
+// Render all product info cards
+cardsContainer.innerHTML = PRODUCTS.map((p, i) => `
+  <div class="product-card${i===0?' active':''}" data-i="${i}">
+    <div class="product-card-inner">
+      <div class="product-series">${p.series}</div>
+      <h3 class="product-name">${p.name}</h3>
+      <p class="product-desc">${p.desc}</p>
+      <div class="product-specs">
+        <div class="product-spec-item"><div class="product-spec-label">Range</div><div class="product-spec-value">${p.range}</div></div>
+        <div class="product-spec-item"><div class="product-spec-label">Top Speed</div><div class="product-spec-value">${p.topSpeed}</div></div>
+        <div class="product-spec-item"><div class="product-spec-label">Motor</div><div class="product-spec-value">${p.motor}</div></div>
+        <div class="product-spec-item"><div class="product-spec-label">Battery</div><div class="product-spec-value">${p.battery}</div></div>
+      </div>
+      <div class="product-features">
+        ${p.features.map(f => `
+          <div class="product-feature">
+            <span class="material-symbols-outlined">${f.icon}</span>
+            <div class="product-feature-text"><h4>${f.title}</h4><p>${f.desc}</p></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>
+`).join('');
+
+// Render dots
+dotsCont.innerHTML = PRODUCTS.map((_, i) =>
+  `<button class="products-dot${i===0?' active':''}" data-i="${i}"></button>`
+).join('');
+dotsCont.querySelectorAll('.products-dot').forEach(d => {
+  d.addEventListener('click', () => {
+    const card = cardsContainer.children[+d.dataset.i];
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+badge.textContent = PRODUCTS[0].series;
+indexEl.textContent = '01';
+
+function switchProduct(i) {
+  if (i === currentProduct) return;
+  currentProduct = i;
+  // Switch images
+  imgWrap.querySelectorAll('img').forEach((img, idx) => {
+    img.classList.toggle('active', idx === i);
+  });
+  // Switch cards
+  cardsContainer.querySelectorAll('.product-card').forEach((card, idx) => {
+    card.classList.toggle('active', idx === i);
+  });
+  // Update badge & index
+  badge.textContent = PRODUCTS[i].series;
+  indexEl.textContent = String(i + 1).padStart(2, '0');
+  // Update dots
+  dotsCont.querySelectorAll('.products-dot').forEach((d, idx) => {
+    d.classList.toggle('active', idx === i);
+  });
+  // Update hero gauges
+  if (typeof updateHeroGauges === 'function') updateHeroGauges(i);
+}
+
+// IntersectionObserver on each card to trigger switch
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      switchProduct(+e.target.dataset.i);
+    }
+  });
+}, { rootMargin: '-40% 0px -40% 0px' });
+
+cardsContainer.querySelectorAll('.product-card').forEach(card => cardObserver.observe(card));
+
+// Show/hide dots when products section is in view
+const productsSection = document.getElementById('products');
+const dotsVisObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => dotsCont.classList.toggle('visible', e.isIntersecting));
+}, { threshold: 0.05 });
+dotsVisObserver.observe(productsSection);
+
+/* ═══════════════════════════════════════════════════════════════
+   VIDEOS
+   ═══════════════════════════════════════════════════════════════ */
+let currentVideo = 0;
+const mainVideo = document.getElementById('mainVideo');
+const videoNav = document.getElementById('videoNav');
+const videoCounter = document.getElementById('videoCounter');
+
+function renderVideoNav() {
+  videoNav.innerHTML = VIDEOS.map((v, i) =>
+    `<button class="video-nav-item${i===currentVideo?' active':''}" data-i="${i}">${v.title}</button>`
+  ).join('');
+  videoNav.querySelectorAll('.video-nav-item').forEach(btn => {
+    btn.addEventListener('click', () => switchVideo(+btn.dataset.i));
+  });
+  attachCursorHovers();
+}
+
+function switchVideo(i) {
+  currentVideo = i;
+  mainVideo.style.opacity = '0';
+  setTimeout(() => {
+    mainVideo.src = VIDEOS[i].url;
+    mainVideo.play();
+    mainVideo.style.opacity = '1';
+    videoCounter.textContent = `${String(i+1).padStart(2,'0')} / ${String(VIDEOS.length).padStart(2,'0')}`;
+    renderVideoNav();
+  }, 300);
+}
+
+mainVideo.src = VIDEOS[0].url;
+renderVideoNav();
+
+/* ═══════════════════════════════════════════════════════════════
+   TECH GRID
+   ═══════════════════════════════════════════════════════════════ */
+const TECH_BACK = [
+  {tag:"Energy Recovery",title:"Recovery Rate vs Industry",bars:[{label:"STARGO",val:"38%",pct:85,ours:true},{label:"Industry Avg",val:"12%",pct:27,ours:false}],note:"3x more energy recovered per km — translates to 15-20% extra range in urban stop-go traffic."},
+  {tag:"Crash Safety",title:"Active Safety Systems",bars:[{label:"STARGO (TCS+ABS+HDC)",val:"5-Star",pct:100,ours:true},{label:"Traditional EV",val:"No ABS",pct:25,ours:false}],note:"Triple-fused electronic braking — zero fatal incidents across 200M+ km of fleet data."},
+  {tag:"Ride Comfort",title:"Cabin Noise Level",bars:[{label:"STARGO NVH",val:"38 dB",pct:30,ours:true},{label:"Industry Avg",val:"65 dB",pct:72,ours:false}],note:"Hydraulic dampening + isolated motor mount — whisper-quiet at any speed."},
+  {tag:"Connected Ride",title:"Software Update Frequency",bars:[{label:"STARGO OTA",val:"24×/yr",pct:90,ours:true},{label:"Competitors",val:"Dealer visit",pct:10,ours:false}],note:"Your fleet improves overnight. New features, bug fixes, performance tuning — no shop visits."},
+  {tag:"Battery Innovation",title:"Operating Temperature Range",bars:[{label:"STARGO Na-ion",val:"-30°C ~ 60°C",pct:95,ours:true},{label:"Standard Li-ion",val:"0°C ~ 45°C",pct:50,ours:false}],note:"Sodium-ion chemistry unlocks extreme climate markets competitors can't serve."},
+  {tag:"AI Intelligence",title:"Sensor Response Latency",bars:[{label:"STARGO Neural",val:"8 ms",pct:95,ours:true},{label:"Rule-based ECU",val:"200 ms",pct:15,ours:false}],note:"25x faster decision loop — perceive, compute, execute in real-time."}
+];
+
+document.getElementById('techGrid').innerHTML = TECH.map((t, i) => {
+  const b = TECH_BACK[i];
+  return `
+  <div class="tech-flip reveal reveal-delay-${i % 3 + 1}">
+    <div class="tech-flip-inner">
+      <div class="tech-front">
+        <span class="material-symbols-outlined tech-icon">${t.icon}</span>
+        <div class="tech-stat">${t.stat}</div>
+        <div class="tech-stat-label">${t.label}</div>
+        <h3 class="tech-title">${t.title}</h3>
+        <p class="tech-desc">${t.desc}</p>
+      </div>
+      <div class="tech-back">
+        <div class="tech-back-tag"><span class="material-symbols-outlined">compare_arrows</span> ${b.tag}</div>
+        <div class="tech-back-title">${b.title}</div>
+        <div class="tech-compare">
+          ${b.bars.map(bar => `
+            <div class="tech-bar-group">
+              <div class="tech-bar-label"><span>${bar.label}</span><span class="val">${bar.val}</span></div>
+              <div class="tech-bar"><div class="tech-bar-fill ${bar.ours?'ours':'theirs'}" style="width:${bar.pct}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <p class="tech-back-note">${b.note}</p>
+      </div>
+    </div>
+  </div>
+`;}).join('');
+
+/* ═══════════════════════════════════════════════════════════════
+   PARTNERS GRID
+   ═══════════════════════════════════════════════════════════════ */
+document.getElementById('partnerGrid').innerHTML = PARTNERS_DATA.map((p, i) => `
+  <div class="partner-card reveal reveal-delay-${i % 3 + 1}">
+    <span class="material-symbols-outlined">${p.icon}</span>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+  </div>
+`).join('');
+
+/* ═══════════════════════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════════════════════ */
+document.getElementById('testimonialGrid').innerHTML = TESTIMONIALS.map((t, i) => `
+  <div class="testimonial-card reveal reveal-delay-${i + 1}">
+    <span class="quote-mark">"</span>
+    <p class="text">${t.text}</p>
+    <div class="author">
+      <img class="avatar" src="${t.avatar}" alt="${t.name}">
+      <div class="author-info">
+        <div class="name">${t.name}</div>
+        <div class="role">${t.role}</div>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+/* ═══════════════════════════════════════════════════════════════
+   COUNTER ANIMATION
+   ═══════════════════════════════════════════════════════════════ */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.target;
+    const duration = 2500;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      el.textContent = Math.floor(target * eased).toLocaleString();
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+/* ═══════════════════════════════════════════════════════════════
+   MEGA MENU
+   ═══════════════════════════════════════════════════════════════ */
+const megaMenu = document.getElementById('megaMenu');
+megaMenu.innerHTML = PRODUCTS.map((p, i) => `
+  <div class="mega-card" data-i="${i}">
+    <img src="${p.img}" alt="${p.name}">
+    <div class="mega-series">${p.series}</div>
+    <div class="mega-name">${p.name}</div>
+    <div class="mega-stat">${p.range} · ${p.topSpeed}</div>
+  </div>
+`).join('') + `
+  <div class="mega-bottom">
+    <span>5 Models · 5 Series</span>
+    <a href="#products">View All Specs →</a>
+  </div>
+`;
+megaMenu.querySelectorAll('.mega-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const i = +card.dataset.i;
+    const targetCard = document.querySelectorAll('.product-card')[i];
+    if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   GAUGE ANIMATION
+   ═══════════════════════════════════════════════════════════════ */
+// r=52 → circumference = 2π×52 ≈ 326.7
+// We show ~72% of circle (260°) → arc = 326.7 × 0.72 ≈ 235
+// gap = 326.7 - 235 = ~92
+const CIRC = 2 * Math.PI * 52; // 326.7
+const ARC = CIRC * 0.72;       // 235 (visible arc)
+const GAP = CIRC - ARC;        // 92  (invisible gap)
+
+function setGaugeFill(fillEl, pct) {
+  const filled = ARC * pct;
+  const unfilled = ARC - filled + GAP;
+  fillEl.style.strokeDasharray = `${filled} ${unfilled}`;
+}
+
+function countTo(el, target, unit, duration) {
+  const isFloat = target % 1 !== 0;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = isFloat ? (target * eased).toFixed(1) : Math.floor(target * eased);
+    el.innerHTML = `${val}<span class="unit">${unit}</span>`;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function animateGauges(productIndex) {
+  const p = PRODUCTS[productIndex];
+  const rangeNum = parseInt(p.range);
+  const speedNum = parseInt(p.topSpeed);
+  const chargeNum = parseFloat(p.chargingTime);
+
+  // Arcs
+  setGaugeFill(document.getElementById('gaugeFill0'), Math.min(rangeNum / 200, 1));
+  setGaugeFill(document.getElementById('gaugeFill1'), Math.min(speedNum / 150, 1));
+  setGaugeFill(document.getElementById('gaugeFill2'), Math.min(1 - chargeNum / 10, 1));
+
+  // Numbers count up in sync (2s matches CSS transition)
+  countTo(document.getElementById('gaugeVal0'), rangeNum, 'km', 2000);
+  countTo(document.getElementById('gaugeVal1'), speedNum, 'km/h', 2000);
+  countTo(document.getElementById('gaugeVal2'), chargeNum, 'hrs', 2000);
+}
+
+// Hero gauges have a 1.2s fade-up delay + 1s animation = visible ~2.2s after load
+// Wait for them to be visible, then trigger arc animation
+const heroGauges = document.getElementById('heroGauges');
+if (heroGauges) {
+  setTimeout(() => animateGauges(currentProduct), 2500);
+}
+
+function updateHeroGauges(i) { animateGauges(i); }
+
+/* ═══════════════════════════════════════════════════════════════
+   PARTNER CARDS — Mouse-follow glow
+   ═══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.partner-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--glow-x', x + 'px');
+    card.style.setProperty('--glow-y', y + 'px');
+    card.style.cssText += `--glow-x:${x}px;--glow-y:${y}px`;
+  });
+});
+
+/* Re-observe after dynamic content */
+observeReveals();
+attachCursorHovers();
+</script>
+</body>
+</html>
